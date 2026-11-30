@@ -39,7 +39,7 @@ controls are dark in both.
 | `VDMedia.c` | Plays a file: a thread reads and decodes with libavformat and libavcodec, scaling pictures with libswscale to the size shown and sound with libswresample; another plays the sound through OSS. The clock follows the sound device; late pictures are dropped. With no sound device a file plays silently, in time. |
 | `VDAudio.c` | OSS: `/dev/dsp` for playing, the inputs in `/dev/sndstat` for recording, and the level meter. |
 | `VDRecorder.c` | Writes recordings: the mov muxer, the MPEG-4 and AAC encoders. |
-| `WCCapture*.c`, `WCImage.c` | Cameras (V4L2), a copy of apps-settings' Webcam's; keep them in step. |
+| `WCCapture*.c`, `WCImage.c` | Cameras, from camerad (NextBSD's camera daemon) through libCameraClient: a copy of apps-settings' Webcam's; keep them in step. |
 | `VDPlayer.m`, `VDRecording.m`, `VDController.m` | The windows, the controls and the menus. |
 
 GNUstep's libs-av (AVFoundation on ffmpeg) reads metadata but its `AVPlayer`
@@ -63,7 +63,7 @@ GNUstep SDK too), with the MPEG-4 and AAC encoders and the mov muxer
 |---|---|
 | `VideoRecordingsFolder` | Where recordings go (`~/Videos`). |
 | `VideoMicrophone` | The microphone last chosen (its device), or `none`. |
-| `VideoCamera` | The camera to use (its device, `/dev/video0`); the first one otherwise. |
+| `VideoCamera` | The camera to use (`camerad:<vendor>:<product>:<serial or port>`); the first one otherwise. |
 | `VideoVolume` | The volume last set, 0–1. |
 | `VideoTestSources` | `YES` lists a test pattern camera and a test tone microphone, for machines with neither. |
 | `VideoNoOpenPanel` | `YES`: no Open panel when Video starts with nothing to open. |

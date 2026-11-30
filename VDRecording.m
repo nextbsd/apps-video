@@ -532,15 +532,17 @@ static const VDGlyph VDSourceGlyphs[] = { VDGlyphScreen, VDGlyphSelection,
   int count, i, pick = 0;
 
   DESTROY (cameraProblem);
-  count = WCCaptureV4L2Backend.list (cameras, WCCaptureMaxCameras);
+  count = WCCaptureCameradBackend.list (cameras, WCCaptureMaxCameras);
   if (count < 0)
     count = 0;
   if (count == 0 && [self testSources])
     count = WCCaptureTestPatternBackend.list (cameras, WCCaptureMaxCameras);
   if (count <= 0)
     {
-      cameraProblem = RETAIN (@"No camera is connected.\nPlug one in, then"
-                              @" choose Camera again.");
+      /* No camera, or no camerad to ask. */
+      cameraProblem = [[NSString alloc]
+                        initWithFormat: @"%s.\nPlug one in, then choose"
+                        @" Camera again.", WCCaptureCameradProblem ()];
       return;
     }
   for (i = 0; i < count; i++)

@@ -7,24 +7,32 @@
 
 #include <stdio.h>
 
-/* By WCCamera*. E44's broker goes here when it exists, and takes the
-   V4L2 cameras over. */
+/* By WCCamera*. */
 static const WCCaptureBackend *const WCBackends[] = {
-  &WCCaptureV4L2Backend,
+  &WCCaptureCameradBackend,
   &WCCaptureTestPatternBackend,
 };
 
 #define WCBackendCount ((int) (sizeof (WCBackends) / sizeof (WCBackends[0])))
+
+static const char *WCProblem = "";
 
 int
 WCCaptureListCameras (WCCameraInfo *cameras, int max)
 {
   int count;
 
-  count = WCCaptureV4L2Backend.list (cameras, max);
+  count = WCCaptureCameradBackend.list (cameras, max);
+  WCProblem = count > 0 ? "" : WCCaptureCameradProblem ();
   if (count == 0)
     count = WCCaptureTestPatternBackend.list (cameras, max);
   return count;
+}
+
+const char *
+WCCaptureProblem (void)
+{
+  return WCProblem;
 }
 
 WCCapture *

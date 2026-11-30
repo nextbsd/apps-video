@@ -7,22 +7,20 @@
  * and, once one is opened, hands back frames as packed 8-bit RGB. There
  * are two:
  *
- *   - V4L2 (WCCaptureV4L2.c): USB (UVC) webcams, as FreeBSD's webcamd
- *     makes them, /dev/videoN through cuse. mmap capture, YUYV or MJPEG,
- *     turned into RGB here;
+ *   - camerad (WCCaptureCamerad.c): USB (UVC) webcams through camerad,
+ *     NextBSD's camera daemon (nextbsd/nextbsd#657), which owns the
+ *     cameras and hands frames over in shared memory; YUYV or MJPEG,
+ *     turned into RGB here. The user's consent and the indicator while a
+ *     camera is on (nextbsd/nextbsd#658) are camerad's;
  *   - the test pattern (WCCaptureTestPattern.c): colour bars, a moving
  *     ball and the time, listed only when no camera is, so the app can
- *     be used and tested without one.
+ *     be used and tested without one. WCCaptureProblem says why there's
+ *     no camera.
  *
- * The camera broker of E44 (nextbsd/nextbsd#658) is to be a third
- * backend: a launchd daemon owns the cameras, asks the user before an
- * app may use one and shows that it's on, and hands the frames over
- * Mach. When it exists, the broker lists the cameras and the V4L2 code
- * moves into it, so apps no longer open /dev/video* themselves; only
- * WCCapture.c's backend table and this file's WCCameraBroker change.
- *
- * Nothing here blocks: WCCaptureRead says whether a new frame is in, and
- * the app asks for one on a timer.
+ * Nothing here blocks: WCCaptureRead says whether a new frame is in. The
+ * app watches WCCaptureEventDescriptor from its run loop and calls
+ * WCCaptureHandleEvents when it's readable, which says when to list the
+ * cameras again or read a frame; asking for frames on a timer works too.
  */
 
 #ifndef _WC_CAPTURE_H_
@@ -33,16 +31,17 @@
 #define WCCaptureMaxCameras 16
 
 /* Where a camera's pictures come from. */
-#define WCCameraV4L2 0
+#define WCCameraCamerad 0
 #define WCCameraTestPattern 1
-/* #define WCCameraBroker 2	   E44's camera broker, to come */
 
 typedef struct
 {
   int backend;			/* WCCamera* */
-  char ident[64];		/* "/dev/video0", "testpattern": unique */
-  char name[128];		/* "Logitech Webcam C925e" */
+  char ident[64];		/* "camerad:046d:094c:<serial>",
+				   "testpattern": unique, and kept */
+  char name[128];		/* "Brio 100" */
   int mirror;			/* shown as a mirror by default */
+  unsigned int handle;		/* the backend's: camerad's camera id */
 } WCCameraInfo;
 
 /* A picture: rgb is width * height pixels of R, G, B, stride bytes
@@ -61,6 +60,23 @@ typedef struct WCCapture WCCapture;
 /* Every camera of every backend, up to max; the test pattern alone if
    there's none. Returns how many. */
 int WCCaptureListCameras (WCCameraInfo *cameras, int max);
+
+/* Why WCCaptureListCameras found no camera ("No camera is connected",
+   "The camera service (camerad) isn't running"); "" when it found one. */
+const char *WCCaptureProblem (void);
+
+/* The descriptor to watch for reading, -1 for none. It may change after
+   WCCaptureListCameras (camerad restarted), so watch it anew then. */
+int WCCaptureEventDescriptor (void);
+
+/* Reads what has come in without blocking. Says, as bits, to list the
+   cameras again and to read a frame. */
+#define WCCaptureCamerasChanged 1
+#define WCCaptureFrameReady 2
+int WCCaptureHandleEvents (void);
+
+/* At the end, after every capture is closed. */
+void WCCaptureShutdown (void);
 
 /* Starts the camera. NULL on failure, with why in error. */
 WCCapture *WCCaptureOpen (const WCCameraInfo *camera, char *error,
@@ -96,7 +112,10 @@ struct WCCapture
   char description[64];
 };
 
-extern const WCCaptureBackend WCCaptureV4L2Backend;
+extern const WCCaptureBackend WCCaptureCameradBackend;
 extern const WCCaptureBackend WCCaptureTestPatternBackend;
+
+/* The camerad backend's WCCaptureProblem. */
+const char *WCCaptureCameradProblem (void);
 
 #endif /* _WC_CAPTURE_H_ */
