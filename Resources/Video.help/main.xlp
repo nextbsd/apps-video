@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Video Help: the book Help shows for Video (Help → Video Help).
+     The format is XLP; see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>Video Help</title>
+</header>
+
+<chapter id="playing" name="Playing video and sound" keywords="play pause volume mute skip speed full screen scrubber movie">
+<p>Open a video or a sound file from File Viewer, or with
+<b>File › Open</b>. When Video starts with nothing to open, it asks what to
+open. The window is the video, with its controls floating over it; they
+fade when the pointer rests and come back when it moves.</p>
+
+<aside>
+  <h2>From the keyboard</h2>
+  <table>
+    <tr><td><kbd>Space</kbd></td><td>Play, pause</td></tr>
+    <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Back, on 5 seconds</td></tr>
+    <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Volume up, down</td></tr>
+    <tr><td><kbd>⌘F</kbd></td><td>Full screen</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Leave full screen</td></tr>
+    <tr><td><kbd>⌘I</kbd></td><td>Get Info</td></tr>
+  </table>
+  <related>
+    <ref id="recording">Recording</ref>
+    <ref id="trouble">If something doesn't work</ref>
+  </related>
+</aside>
+
+<img src="video-window.png" width="560"/>
+
+<ul>
+  <li>The controls: the <b>volume</b>, <b>skip back</b> and <b>skip
+    forward</b> 10 seconds, <b>play and pause</b>, the <b>speed</b>,
+    <b>full screen</b>, and below them the <b>scrubber</b>, with the time
+    played and the length. Drag the scrubber to go anywhere.</li>
+  <li>The <b>speed</b> goes from 0.5× to 2×, also in <b>View › Speed</b>.
+    The pitch stays about the same.</li>
+  <li><b>File › Get Info</b> shows the file's kind, size and length, the
+    picture's dimensions and frame rate, and how the video and sound are
+    encoded.</li>
+  <li><b>File › Save…</b> <kbd>⌘S</kbd> saves a copy somewhere else.</li>
+  <li><b>File › Open Recent</b> lists the last ten files you played.</li>
+</ul>
+</chapter>
+
+<chapter id="formats" name="What Video plays" keywords="formats mov mp4 mkv webm avi mp3 flac wav codec">
+<p>Video plays the common kinds of video and sound, and File Viewer opens
+them in Video:</p>
+<ul>
+  <li><b>Video:</b> .mov, .mp4, .m4v, .mkv, .webm, .avi, .mpg, .ts,
+    .ogv and others, with H.264, HEVC, VP8, VP9, MPEG-4, Theora or MJPEG
+    pictures.</li>
+  <li><b>Sound:</b> .mp3, .m4a, .aac, .flac, .ogg, .opus, .wav, .aiff and
+    others. A song's cover picture isn't shown as a video.</li>
+</ul>
+</chapter>
+
+<chapter id="recording" name="Recording" keywords="record camera microphone sound screen recording webcam">
+<p><b>File › New Camera Recording</b>, <b>New Sound Recording</b> or
+<b>New Screen Recording</b> opens the recording window. Along the bottom
+are the sources, <b>Screen</b>, <b>Selection</b>, <b>Camera</b> and
+<b>Sound only</b>; the microphone, with its level as you speak; the red
+record button; and the time and size, counting up as you record.</p>
+
+<aside>
+  <h2>From the keyboard</h2>
+  <table>
+    <tr><td><kbd>⇧⌘N</kbd></td><td>New camera recording</td></tr>
+    <tr><td><kbd>⌃⌥⌘N</kbd></td><td>New sound recording</td></tr>
+    <tr><td><kbd>⌥⌘N</kbd></td><td>New screen recording</td></tr>
+    <tr><td><kbd>⌘R</kbd></td><td>Start or stop recording</td></tr>
+  </table>
+</aside>
+
+<ul>
+  <li>Click the microphone to choose another one, or <b>None</b> to record
+    without sound. Video remembers your choice.</li>
+  <li>Click the record button to start, and again to stop. The recording
+    then opens, ready to play.</li>
+  <li>Camera and sound recordings are saved in the <b>Videos</b> folder in
+    your home folder, named for when they were made, such as “Camera
+    Recording 2026-12-05 at 10.30.00.mov”.</li>
+  <li>Closing the window, or quitting Video, while recording stops and keeps
+    the recording.</li>
+  <li>Screen recordings are made by <b>Screenshot</b>. Choosing
+    <b>Screen</b> or <b>Selection</b> and clicking record opens
+    Screenshot's toolbar, ready to record the whole screen or, for
+    Selection, the part you drag over. The recording opens in Video when it
+    stops.</li>
+</ul>
+<p>Only one New Recording window is open at a time.</p>
+</chapter>
+
+<chapter id="trouble" name="If something doesn't work" keywords="problem error can't open no sound camera microphone">
+<ul>
+  <li><b>“… can't be opened”</b>: the reason is given. “It isn't a kind of
+    video Video can open” means the file isn't one Video knows; “It has no
+    video or sound” means there is nothing in it to play.</li>
+  <li><b>No sound</b>: if this computer has no sound output, or Video
+    can't play the file's kind of sound, the video plays silently, in time.
+    <b>Get Info</b> says why under Sound.</li>
+  <li><b>No camera</b>: the recording window says so in place of the
+    picture. Plug a camera in, then choose <b>Camera</b> again. “The camera
+    stopped” means it was unplugged or failed while in use; a recording
+    under way is stopped and kept.</li>
+  <li><b>“No microphone is connected”</b> or <b>“The microphone can't be
+    used”</b>: Sound only needs a microphone. A camera recording can still
+    be made without one, with no sound.</li>
+  <li><b>“Screen recordings are made by Screenshot, which isn't
+    installed”</b>: Video can't record the screen without Screenshot.</li>
+  <li><b>“The recording couldn't be started”</b> or <b>“couldn't be
+    saved”</b>: the reason is given. Check there is space on the disk and
+    that you can write in your Videos folder.</li>
+</ul>
+</chapter>
+</document>
