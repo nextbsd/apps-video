@@ -30,7 +30,7 @@ Video_C_FILES = VDMedia.c VDAudio.c VDRecorder.c \
 Video_HEADER_FILES = VDController.h VDPlayer.h VDRecording.h \
 	VDScreenRecording.h VDStyle.h VDMedia.h VDAudio.h VDRecorder.h \
 	WCCapture.h WCImage.h
-Video_RESOURCE_FILES = Resources/Video.png
+Video_RESOURCE_FILES = Resources/Video.png Resources/Video.help
 Video_APPLICATION_ICON = Video.png
 Video_OBJCFLAGS = -Wall -Wextra -Wno-unused-parameter
 Video_CFLAGS = -Wall -Wextra -Wno-unused-parameter
