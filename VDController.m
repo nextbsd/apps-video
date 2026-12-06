@@ -197,6 +197,7 @@ VDSubmenu (NSMenu *menu, NSString *title)
   VDPlayer *player;
   NSUInteger i;
 
+  [self endOffer];
   path = [path stringByStandardizingPath];
   for (i = 0; i < [players count]; i++)
     {
@@ -222,6 +223,7 @@ VDSubmenu (NSMenu *menu, NSString *title)
   NSArray *files;
   NSUInteger i;
 
+  [self endOffer];
   [panel setAllowsMultipleSelection: YES];
   [panel setTitle: @"Open"];
   if ([panel runModalForDirectory: nil file: nil
@@ -373,12 +375,74 @@ VDSubmenu (NSMenu *menu, NSString *title)
     }
 }
 
+/* The Open panel offered at launch is not modal: a modal panel stops
+   the menus, and so Help, until it is answered. */
+- (void) endOffer
+{
+  if (offer == nil)
+    return;
+  [[NSNotificationCenter defaultCenter]
+    removeObserver: self name: NSWindowWillCloseNotification object: offer];
+  if ([offer isVisible])
+    {
+      NSOpenPanel *panel = offer;
+
+      offer = nil;
+      [panel cancel: nil];
+    }
+  offer = nil;
+}
+
+- (void) openOffered: (NSArray *)files
+{
+  NSFileManager *fm = [NSFileManager defaultManager];
+  NSUInteger i;
+
+  for (i = 0; i < [files count]; i++)
+    if ([fm fileExistsAtPath: [files objectAtIndex: i]])
+      [self openPath: [files objectAtIndex: i]];
+}
+
+/* The panel closes on Open and on Cancel. libs-gui's Open panel calls
+   the completion handler only for Cancel, so Open is the close that
+   wasn't cancelled. */
+- (void) offerClosed: (NSNotification *)n
+{
+  NSOpenPanel *panel = [n object];
+
+  if (panel != offer)
+    return;
+  [[NSNotificationCenter defaultCenter]
+    removeObserver: self name: NSWindowWillCloseNotification object: panel];
+  offer = nil;
+  if (!offerCancelled)
+    [self performSelector: @selector(openOffered:)
+               withObject: [panel filenames] afterDelay: 0];
+}
+
 - (void) offerOpen
 {
-  /* Started on its own, with nothing to play: ask what to open, as
-     QuickTime does. */
-  if ([players count] == 0 && [recordings count] == 0)
-    [self openDocument: nil];
+  NSString *dir = [[NSUserDefaults standardUserDefaults]
+                    stringForKey: @"NSDefaultOpenDirectory"];
+  NSOpenPanel *panel;
+
+  /* Started on its own, with nothing to play: ask what to open. */
+  if (!([players count] == 0 && [recordings count] == 0) || offer != nil)
+    return;
+  panel = [NSOpenPanel openPanel];
+  [panel setAllowsMultipleSelection: YES];
+  [panel setTitle: @"Open"];
+  [panel setAllowedFileTypes: VDOpenableTypes ()];
+  [panel setDirectory: dir != nil ? dir : NSHomeDirectory ()];
+  [panel center];
+  offer = panel;
+  offerCancelled = NO;
+  [[NSNotificationCenter defaultCenter]
+    addObserver: self selector: @selector(offerClosed:)
+           name: NSWindowWillCloseNotification object: panel];
+  [panel beginWithCompletionHandler: ^(NSInteger result) {
+    offerCancelled = (result != NSOKButton);
+  }];
 }
 
 - (void) applicationDidFinishLaunching: (NSNotification *)n
