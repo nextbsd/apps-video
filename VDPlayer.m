@@ -24,6 +24,15 @@
 #define VDMinWidth 480.0
 #define VDAudioHeight 220.0
 
+/* The Info panel's spacing, from the theme's AppearanceMetrics.h
+   (nextbsd/nextbsd#871). The control bar is Video's own. */
+#define VDSideMargin 24.0	/* METRICS_CONTENT_SIDE_MARGIN */
+#define VDTopMargin 15.0	/* METRICS_CONTENT_TOP_MARGIN */
+#define VDBottomMargin 20.0	/* METRICS_CONTENT_BOTTOM_MARGIN */
+#define VDLabelGap 8.0		/* METRICS_SPACE_8: a label and its value */
+#define VDGroupGap 20.0		/* METRICS_SPACE_20: two groups */
+#define VDTextFontSize 13.0	/* METRICS_FONT_SYSTEM_REGULAR_13 */
+
 /* Timing, in seconds. */
 #define VDTick (1.0 / 60.0)
 #define VDRestSeconds 2.5		/* the controls fade after this */
@@ -1095,10 +1104,12 @@ VDLabel (NSRect frame, NSString *text, NSFont *font, NSColor *color,
                                          traverseLink: YES];
   NSMutableArray *rows = [NSMutableArray array];
   NSView *content;
-  NSFont *font = [VDStyle fontOfSize: 12 bold: NO];
-  NSFont *bold = [VDStyle fontOfSize: 12 bold: YES];
+  NSFont *font = [VDStyle fontOfSize: VDTextFontSize bold: NO];
+  NSFont *bold = [VDStyle fontOfSize: VDTextFontSize bold: YES];
   NSString *kind;
-  CGFloat y, height, labelWidth = 92, width = 440;
+  CGFloat y, height, labelWidth = 92, valueWidth = 308;
+  CGFloat width = VDSideMargin + labelWidth + VDLabelGap + valueWidth
+    + VDSideMargin;
   unsigned i;
 
   if (infoPanel != nil)
@@ -1157,7 +1168,9 @@ VDLabel (NSRect frame, NSString *text, NSFont *font, NSColor *color,
                             [[path stringByDeletingLastPathComponent]
                               stringByAbbreviatingWithTildeInPath], nil]];
 
-  height = 16 + 24 + 10 + [rows count] * 20 + 14;
+  /* The name, then rows 20 apart, each 18 high. */
+  height = VDTopMargin + 20 + VDGroupGap - 2 + [rows count] * 20
+    + VDBottomMargin;
   infoPanel = [[NSPanel alloc]
                 initWithContentRect: NSMakeRect (0, 0, width, height)
                           styleMask: NSTitledWindowMask | NSClosableWindowMask
@@ -1167,9 +1180,10 @@ VDLabel (NSRect frame, NSString *text, NSFont *font, NSColor *color,
   [infoPanel setTitle: @"Info"];
   [infoPanel setBackgroundColor: [VDStyle page]];
   content = [infoPanel contentView];
-  y = height - 16 - 20;
+  y = height - VDTopMargin - 20;
   {
-    NSTextField *name = VDLabel (NSMakeRect (16, y, width - 32, 20),
+    NSTextField *name = VDLabel (NSMakeRect (VDSideMargin, y,
+                                             width - 2 * VDSideMargin, 20),
                                  [path lastPathComponent],
                                  [VDStyle fontOfSize: 14 bold: YES],
                                  [VDStyle text], NSLeftTextAlignment);
@@ -1177,17 +1191,19 @@ VDLabel (NSRect frame, NSString *text, NSFont *font, NSColor *color,
     [name setSelectable: NO];
     [content addSubview: name];
   }
-  y -= 14;
+  y -= VDGroupGap - 2;
   for (i = 0; i < [rows count]; i++)
     {
       NSArray *row = [rows objectAtIndex: i];
 
       y -= 20;
-      [content addSubview: VDLabel (NSMakeRect (16, y, labelWidth, 18),
+      [content addSubview: VDLabel (NSMakeRect (VDSideMargin, y, labelWidth,
+                                                18),
                                     [row objectAtIndex: 0], bold,
                                     [VDStyle dim], NSRightTextAlignment)];
-      [content addSubview: VDLabel (NSMakeRect (16 + labelWidth + 8, y,
-                                                width - labelWidth - 40, 18),
+      [content addSubview: VDLabel (NSMakeRect (VDSideMargin + labelWidth
+                                                + VDLabelGap, y,
+                                                valueWidth, 18),
                                     [row objectAtIndex: 1], font,
                                     [VDStyle text], NSLeftTextAlignment)];
     }
