@@ -627,10 +627,14 @@ typedef enum
   if (m == NULL)
     {
       NSRunAlertPanel ([NSString stringWithFormat:
-                                   @"“%@” can't be opened.",
+                                   NSLocalizedString(@"“%@” can't be opened.", nil),
                                  [p lastPathComponent]],
                        @"%@", @"OK", nil, nil,
-                       [NSString stringWithUTF8String: error]);
+                       /* VDMedia's fixed reasons are keys in the table. */
+                       [[NSBundle mainBundle] localizedStringForKey:
+                           [NSString stringWithUTF8String: error]
+                                                              value: nil
+                                                              table: nil]);
       return nil;
     }
   return AUTORELEASE ([[VDPlayer alloc] initWithPath: p media: m]);
@@ -1117,37 +1121,37 @@ VDLabel (NSRect frame, NSString *text, NSFont *font, NSColor *color,
       [infoPanel makeKeyAndOrderFront: nil];
       return;
     }
-  kind = info.hasVideo ? [NSString stringWithFormat: @"%@ movie",
+  kind = info.hasVideo ? [NSString stringWithFormat: NSLocalizedString(@"%@ movie", nil),
                                   [[path pathExtension] uppercaseString]]
-    : [NSString stringWithFormat: @"%@ sound",
+    : [NSString stringWithFormat: NSLocalizedString(@"%@ sound", nil),
                 [[path pathExtension] uppercaseString]];
-  [rows addObject: [NSArray arrayWithObjects: @"Kind:", kind, nil]];
-  [rows addObject: [NSArray arrayWithObjects: @"Size:",
-                            [NSString stringWithFormat: @"%@ (%llu bytes)",
+  [rows addObject: [NSArray arrayWithObjects: NSLocalizedString(@"Kind:", nil), kind, nil]];
+  [rows addObject: [NSArray arrayWithObjects: NSLocalizedString(@"Size:", nil),
+                            [NSString stringWithFormat: NSLocalizedString(@"%@ (%llu bytes)", nil),
                                       [VDStyle sizeString:
                                                  [attributes fileSize]],
                                       [attributes fileSize]], nil]];
-  [rows addObject: [NSArray arrayWithObjects: @"Length:",
+  [rows addObject: [NSArray arrayWithObjects: NSLocalizedString(@"Length:", nil),
                             info.duration > 0
                             ? [VDStyle timeString: info.duration]
-                            : @"Unknown", nil]];
+                            : NSLocalizedString(@"Unknown", nil), nil]];
   if (info.hasVideo)
     {
-      [rows addObject: [NSArray arrayWithObjects: @"Dimensions:",
+      [rows addObject: [NSArray arrayWithObjects: NSLocalizedString(@"Dimensions:", nil),
                                 [NSString stringWithFormat: @"%d × %d",
                                           info.width, info.height], nil]];
       if (info.frameRate > 0)
-        [rows addObject: [NSArray arrayWithObjects: @"Frame rate:",
+        [rows addObject: [NSArray arrayWithObjects: NSLocalizedString(@"Frame rate:", nil),
                                   [NSString stringWithFormat:
-                                              @"%.4g frames a second",
+                                              NSLocalizedString(@"%.4g frames a second", nil),
                                             info.frameRate], nil]];
-      [rows addObject: [NSArray arrayWithObjects: @"Video:",
+      [rows addObject: [NSArray arrayWithObjects: NSLocalizedString(@"Video:", nil),
                                 [NSString stringWithUTF8String:
                                             info.videoCodec], nil]];
     }
   if (info.hasAudio)
-    [rows addObject: [NSArray arrayWithObjects: @"Sound:",
-                              [NSString stringWithFormat: @"%s, %s, %.1f kHz",
+    [rows addObject: [NSArray arrayWithObjects: NSLocalizedString(@"Sound:", nil),
+                              [NSString stringWithFormat: NSLocalizedString(@"%s, %s, %.1f kHz", nil),
                                         info.audioCodec,
                                         info.channels == 1 ? "mono"
                                         : (info.channels == 2 ? "stereo"
@@ -1158,13 +1162,13 @@ VDLabel (NSRect frame, NSString *text, NSFont *font, NSColor *color,
                               [NSString stringWithUTF8String:
                                           VDMediaAudioStatus (media)], nil]];
   if (info.bitRate > 0)
-    [rows addObject: [NSArray arrayWithObjects: @"Data rate:",
-                              [NSString stringWithFormat: @"%.0f kbit/s",
+    [rows addObject: [NSArray arrayWithObjects: NSLocalizedString(@"Data rate:", nil),
+                              [NSString stringWithFormat: NSLocalizedString(@"%.0f kbit/s", nil),
                                         info.bitRate / 1000.0], nil]];
-  [rows addObject: [NSArray arrayWithObjects: @"Format:",
+  [rows addObject: [NSArray arrayWithObjects: NSLocalizedString(@"Format:", nil),
                             [NSString stringWithUTF8String: info.container],
                             nil]];
-  [rows addObject: [NSArray arrayWithObjects: @"Where:",
+  [rows addObject: [NSArray arrayWithObjects: NSLocalizedString(@"Where:", nil),
                             [[path stringByDeletingLastPathComponent]
                               stringByAbbreviatingWithTildeInPath], nil]];
 
@@ -1177,7 +1181,7 @@ VDLabel (NSRect frame, NSString *text, NSFont *font, NSColor *color,
                             backing: NSBackingStoreBuffered
                               defer: NO];
   [infoPanel setReleasedWhenClosed: NO];
-  [infoPanel setTitle: @"Info"];
+  [infoPanel setTitle: NSLocalizedString(@"Info", nil)];
   [infoPanel setBackgroundColor: [VDStyle page]];
   content = [infoPanel contentView];
   y = height - VDTopMargin - 20;
@@ -1218,7 +1222,7 @@ VDLabel (NSRect frame, NSString *text, NSFont *font, NSColor *color,
   NSSavePanel *panel = [NSSavePanel savePanel];
   NSString *to;
 
-  [panel setTitle: @"Save"];
+  [panel setTitle: NSLocalizedString(@"Save", nil)];
   [panel setRequiredFileType: [path pathExtension]];
   if ([panel runModalForDirectory: [path stringByDeletingLastPathComponent]
                              file: [path lastPathComponent]] != NSOKButton)
@@ -1230,8 +1234,8 @@ VDLabel (NSRect frame, NSString *text, NSFont *font, NSColor *color,
     [[NSFileManager defaultManager] removeFileAtPath: to handler: nil];
   if (![[NSFileManager defaultManager] copyPath: path toPath: to
                                         handler: nil])
-    NSRunAlertPanel (@"The movie couldn't be saved.",
-                     @"It couldn't be copied to %@.", @"OK", nil, nil, to);
+    NSRunAlertPanel (NSLocalizedString(@"The movie couldn't be saved.", nil),
+                     NSLocalizedString(@"It couldn't be copied to %@.", nil), @"OK", nil, nil, to);
 }
 
 /* ---- menus ---- */
@@ -1241,11 +1245,11 @@ VDLabel (NSRect frame, NSString *text, NSFont *font, NSColor *color,
   SEL action = [item action];
 
   if (action == @selector(togglePlay:))
-    [item setTitle: VDMediaIsPlaying (media) ? @"Pause" : @"Play"];
+    [item setTitle: VDMediaIsPlaying (media) ? NSLocalizedString(@"Pause", nil) : NSLocalizedString(@"Play", nil)];
   else if (action == @selector(toggleFullScreen:))
     {
-      [item setTitle: fullScreenWindow != nil ? @"Exit Full Screen"
-                                              : @"Enter Full Screen"];
+      [item setTitle: fullScreenWindow != nil ? NSLocalizedString(@"Exit Full Screen", nil)
+                                              : NSLocalizedString(@"Enter Full Screen", nil)];
       return info.hasVideo;
     }
   else if (action == @selector(toggleMute:))

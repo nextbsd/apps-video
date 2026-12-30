@@ -1,0 +1,285 @@
+/* VDController.m:96 */
+"Clear Menu" = "メニューを消去";
+
+/* VDController.m:118 */
+"Video" = "ビデオ";
+
+/* VDController.m:125 */
+"About Video" = "ビデオについて";
+
+/* VDController.m:128 */
+"File" = "ファイル";
+
+/* VDController.m:129, VDRecording.m:601 */
+"New Screen Recording" = "新規画面収録";
+
+/* VDController.m:131, VDRecording.m:600 */
+"New Camera Recording" = "新規カメラ録画";
+
+/* VDController.m:133, VDRecording.m:599 */
+"New Sound Recording" = "新規オーディオ録音";
+
+/* VDController.m:136 */
+"Open…" = "開く...";
+
+/* VDController.m:137 */
+"Open Recent" = "最近使った項目を開く";
+
+/* VDController.m:140, VDController.m:177 */
+"Close" = "閉じる";
+
+/* VDController.m:141 */
+"Save…" = "保存...";
+
+/* VDController.m:142 */
+"Get Info" = "情報を見る";
+
+/* VDController.m:144, VDRecording.m:964 */
+"Start Recording" = "収録を開始";
+
+/* VDController.m:146 */
+"Edit" = "編集";
+
+/* VDController.m:147 */
+"Cut" = "カット";
+
+/* VDController.m:148 */
+"Copy" = "コピー";
+
+/* VDController.m:149 */
+"Paste" = "ペースト";
+
+/* VDController.m:150 */
+"Select All" = "すべてを選択";
+
+/* VDController.m:152 */
+"View" = "表示";
+
+/* VDController.m:153, VDPlayer.m:1244 */
+"Play" = "再生";
+
+/* VDController.m:154 */
+"Skip Forward" = "先に進む";
+
+/* VDController.m:155 */
+"Skip Back" = "前に戻る";
+
+/* VDController.m:157 */
+"Volume Up" = "音量を上げる";
+
+/* VDController.m:158 */
+"Volume Down" = "音量を下げる";
+
+/* VDController.m:159 */
+"Mute" = "消音";
+
+/* VDController.m:160 */
+"Speed" = "速度";
+
+/* VDController.m:172, VDPlayer.m:1248 */
+"Enter Full Screen" = "フルスクリーンにする";
+
+/* VDController.m:175 */
+"Window" = "ウインドウ";
+
+/* VDController.m:176 */
+"Minimize" = "最小化";
+
+/* VDController.m:180 */
+"Help" = "ヘルプ";
+
+/* VDController.m:181 */
+"Video Help" = "ビデオ ヘルプ";
+
+/* VDController.m:183 */
+"Hide" = "隠す";
+
+/* VDController.m:184 */
+"Quit" = "終了";
+
+/* VDController.m:228, VDController.m:434 */
+"Open" = "開く";
+
+/* VDPlayer.m:630 */
+"“%@” can't be opened." = "「%@」を開けません。";
+
+/* VDPlayer.m:1120 */
+"%@ movie" = "%@ ムービー";
+
+/* VDPlayer.m:1122 */
+"%@ sound" = "%@ サウンド";
+
+/* VDPlayer.m:1124 */
+"Kind:" = "種類:";
+
+/* VDPlayer.m:1125 */
+"Size:" = "サイズ:";
+
+/* VDPlayer.m:1126 */
+"%@ (%llu bytes)" = "%1$@ (%2$llu バイト)";
+
+/* VDPlayer.m:1130 */
+"Length:" = "長さ:";
+
+/* VDPlayer.m:1133 */
+"Unknown" = "不明";
+
+/* VDPlayer.m:1136 */
+"Dimensions:" = "大きさ:";
+
+/* VDPlayer.m:1140 */
+"Frame rate:" = "フレームレート:";
+
+/* VDPlayer.m:1142 */
+"%.4g frames a second" = "%.4g フレーム/秒";
+
+/* VDPlayer.m:1144 */
+"Video:" = "ビデオ:";
+
+/* VDPlayer.m:1149 */
+"Sound:" = "サウンド:";
+
+/* VDPlayer.m:1150 */
+"%s, %s, %.1f kHz" = "%1$s、%2$s、%3$.1f kHz";
+
+/* VDPlayer.m:1161 */
+"Data rate:" = "データレート:";
+
+/* VDPlayer.m:1162 */
+"%.0f kbit/s" = "%.0f kbit/秒";
+
+/* VDPlayer.m:1164 */
+"Format:" = "フォーマット:";
+
+/* VDPlayer.m:1167 */
+"Where:" = "場所:";
+
+/* VDPlayer.m:1180 */
+"Info" = "情報";
+
+/* VDPlayer.m:1221 */
+"Save" = "保存";
+
+/* VDPlayer.m:1233 */
+"The movie couldn't be saved." = "ムービーを保存できませんでした。";
+
+/* VDPlayer.m:1234 */
+"It couldn't be copied to %@." = "%@ にコピーできませんでした。";
+
+/* VDPlayer.m:1244 */
+"Pause" = "一時停止";
+
+/* VDPlayer.m:1247 */
+"Exit Full Screen" = "フルスクリーンを解除";
+
+/* VDRecording.m:93 */
+"Screen" = "画面";
+
+/* VDRecording.m:93 */
+"Selection" = "選択範囲";
+
+/* VDRecording.m:94, VDRecording.m:839 */
+"Camera" = "カメラ";
+
+/* VDRecording.m:94 */
+"Sound only" = "音声のみ";
+
+/* VDRecording.m:459 */
+"New Recording" = "新規収録";
+
+/* VDRecording.m:546 */
+"%s.\nPlug one in, then choose Camera again." = "%s。\n接続してから、もう一度「カメラ」を選んでください。";
+
+/* VDRecording.m:556 */
+"The camera can't be used.\n%s" = "カメラを使えません。\n%s";
+
+/* VDRecording.m:608 */
+"Screenshot's microphone" = "スクリーンショットのマイク";
+
+/* VDRecording.m:610 */
+"No microphone" = "マイクなし";
+
+/* VDRecording.m:610, VDRecording.m:637 */
+"None" = "なし";
+
+/* VDRecording.m:636 */
+"Microphone" = "マイク";
+
+/* VDRecording.m:691 */
+"Screen recordings are made by Screenshot,\nwhich isn't installed." = "画面収録はスクリーンショットで行いますが、\nインストールされていません。";
+
+/* VDRecording.m:694 */
+"Screenshot records the whole screen.\nClick the record button for its toolbar; the recording opens here when it stops." = "スクリーンショットで画面全体を収録します。\n収録ボタンをクリックするとツールバーが出ます。収録を止めるとここで開きます。";
+
+/* VDRecording.m:696 */
+"Screenshot records part of the screen.\nClick the record button for its toolbar, then drag over the part to record." = "スクリーンショットで画面の一部を収録します。\n収録ボタンをクリックしてツールバーを出し、収録する範囲をドラッグします。";
+
+/* VDRecording.m:699 */
+"Starting the camera…" = "カメラを起動中...";
+
+/* VDRecording.m:702 */
+"No microphone is connected." = "マイクが接続されていません。";
+
+/* VDRecording.m:704 */
+"Choose a microphone to record sound." = "録音するマイクを選んでください。";
+
+/* VDRecording.m:706 */
+"The microphone can't be used." = "マイクを使えません。";
+
+/* VDRecording.m:721 */
+"The recording stopped." = "収録が止まりました。";
+
+/* VDRecording.m:739 */
+"The camera stopped.\n%s" = "カメラが止まりました。\n%s";
+
+/* VDRecording.m:838 */
+"%@ Recording %@" = "%1$@収録 %2$@";
+
+/* VDRecording.m:839 */
+"Sound" = "オーディオ";
+
+/* VDRecording.m:879 */
+"The recording couldn't be saved." = "収録を保存できませんでした。";
+
+/* VDRecording.m:898 */
+"The screen can't be recorded." = "画面を収録できません。";
+
+/* VDRecording.m:916 */
+"The recording couldn't be started." = "収録を開始できませんでした。";
+
+/* VDRecording.m:925 */
+"Sound Recording" = "オーディオ録音";
+
+/* VDRecording.m:926 */
+"Camera Recording" = "カメラ録画";
+
+/* VDRecording.m:963 */
+"Stop Recording" = "収録を停止";
+
+/* VDScreenRecording.m:34 */
+"Screen recordings are made by Screenshot, which isn't installed." = "画面収録はスクリーンショットで行いますが、インストールされていません。";
+
+/* VDScreenRecording.m:41 */
+"%@ has no program in it." = "%@ にはプログラムが入っていません。";
+
+/* VDScreenRecording.m:52 */
+"Screenshot couldn't be started: %@" = "スクリーンショットを起動できませんでした: %@";
+
+/* VDStyle.m:270 */
+"Zero KB" = "0 KB";
+
+/* VDStyle.m:272 */
+"%lld KB" = "%lld KB";
+
+/* VDStyle.m:274 */
+"%.1f MB" = "%.1f MB";
+
+/* VDStyle.m:275 */
+"%.2f GB" = "%.2f GB";
+
+/* VDMedia.c reasons, shown by VDPlayer.m */
+"It isn't a kind of video Video can open" = "ビデオで開ける種類のビデオではありません";
+
+"It has no video or sound" = "ビデオもオーディオも入っていません";
+
+"yyyy-MM-dd 'at' HH.mm.ss" = "yyyy-MM-dd HH.mm.ss";

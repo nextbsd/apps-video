@@ -23,6 +23,8 @@ include $(GNUSTEP_MAKEFILES)/common.make
 GNUSTEP_INSTALLATION_DOMAIN = SYSTEM
 
 APP_NAME = Video
+Video_LANGUAGES = English Japanese
+Video_LOCALIZED_RESOURCE_FILES = Localizable.strings
 Video_OBJC_FILES = main.m VDController.m VDPlayer.m VDRecording.m \
 	VDScreenRecording.m VDStyle.m
 Video_C_FILES = VDMedia.c VDAudio.c VDRecorder.c \

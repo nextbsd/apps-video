@@ -267,12 +267,12 @@ VDLines (const CGFloat *xy, int n, BOOL closed)
 + (NSString *) sizeString: (long long)bytes
 {
   if (bytes <= 0)
-    return @"Zero KB";
+    return NSLocalizedString(@"Zero KB", nil);
   if (bytes < 1000 * 1000)
-    return [NSString stringWithFormat: @"%lld KB", (bytes + 999) / 1000];
+    return [NSString stringWithFormat: NSLocalizedString(@"%lld KB", nil), (bytes + 999) / 1000];
   if (bytes < 1000LL * 1000 * 1000)
-    return [NSString stringWithFormat: @"%.1f MB", bytes / 1e6];
-  return [NSString stringWithFormat: @"%.2f GB", bytes / 1e9];
+    return [NSString stringWithFormat: NSLocalizedString(@"%.1f MB", nil), bytes / 1e6];
+  return [NSString stringWithFormat: NSLocalizedString(@"%.2f GB", nil), bytes / 1e9];
 }
 
 @end

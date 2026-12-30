@@ -31,14 +31,14 @@ VDStartScreenRecording (BOOL selection, NSString **why)
 
   if (app == nil)
     {
-      *why = @"Screen recordings are made by Screenshot, which isn't"
-        @" installed.";
+      *why = NSLocalizedString(@"Screen recordings are made by Screenshot, which isn't"
+        @" installed.", nil);
       return NO;
     }
   executable = [[NSBundle bundleWithPath: app] executablePath];
   if (executable == nil)
     {
-      *why = [NSString stringWithFormat: @"%@ has no program in it.", app];
+      *why = [NSString stringWithFormat: NSLocalizedString(@"%@ has no program in it.", nil), app];
       return NO;
     }
   task = AUTORELEASE ([[NSTask alloc] init]);
@@ -49,7 +49,7 @@ VDStartScreenRecording (BOOL selection, NSString **why)
   NS_DURING
     [task launch];
   NS_HANDLER
-    *why = [NSString stringWithFormat: @"Screenshot couldn't be started: %@",
+    *why = [NSString stringWithFormat: NSLocalizedString(@"Screenshot couldn't be started: %@", nil),
                      [localException reason]];
     return NO;
   NS_ENDHANDLER

@@ -88,8 +88,10 @@ VDTextAttributes (NSFont *font, NSColor *color, NSTextAlignment alignment)
 - (id) initWithFrame: (NSRect)frame recording: (VDRecording *)r;
 @end
 
-static NSString *const VDSourceNames[] = { @"Screen", @"Selection",
-                                           @"Camera", @"Sound only" };
+/* Marks text that is localized where it is used (extract-strings.py). */
+#define NBMark(s) s
+static NSString *const VDSourceNames[] = { NBMark(@"Screen"), NBMark(@"Selection"),
+                                           NBMark(@"Camera"), NBMark(@"Sound only") };
 static const VDGlyph VDSourceGlyphs[] = { VDGlyphScreen, VDGlyphSelection,
                                           VDGlyphCamera, VDGlyphMicrophone };
 
@@ -127,7 +129,7 @@ static const VDGlyph VDSourceGlyphs[] = { VDGlyphScreen, VDGlyphSelection,
   for (k = 0; k <= i; k++)
     {
       x += w;
-      w = 10 + 14 + 6 + ceil ([VDSourceNames[k] sizeWithAttributes: a].width)
+      w = 10 + 14 + 6 + ceil ([NSLocalizedString (VDSourceNames[k], nil) sizeWithAttributes: a].width)
         + 10;
     }
   return NSMakeRect (x, (VDBarHeight - VDSegmentHeight) / 2 + 2, w,
@@ -199,7 +201,7 @@ static const VDGlyph VDSourceGlyphs[] = { VDGlyphScreen, VDGlyphSelection,
                   inRect: NSMakeRect (NSMinX (seg) + 10, NSMidY (seg) - 7,
                                       14, 14)
                    color: color];
-      [VDSourceNames[i] drawInRect: NSMakeRect (NSMinX (seg) + 30,
+      [NSLocalizedString (VDSourceNames[i], nil) drawInRect: NSMakeRect (NSMinX (seg) + 30,
                                                 NSMidY (seg) - 8,
                                                 NSWidth (seg) - 34, 16)
                     withAttributes: VDTextAttributes ([self segmentFont],
@@ -454,7 +456,7 @@ static const VDGlyph VDSourceGlyphs[] = { VDGlyphScreen, VDGlyphSelection,
                          backing: NSBackingStoreBuffered
                            defer: NO];
   [window setReleasedWhenClosed: NO];
-  [window setTitle: @"New Recording"];
+  [window setTitle: NSLocalizedString(@"New Recording", nil)];
   [window setDelegate: (id) self];
   view = [[VDRecordView alloc] initWithFrame: frameRect recording: self];
   bar = [[VDRecordBar alloc]
@@ -541,8 +543,8 @@ static const VDGlyph VDSourceGlyphs[] = { VDGlyphScreen, VDGlyphSelection,
     {
       /* No camera, or no camerad to ask. */
       cameraProblem = [[NSString alloc]
-                        initWithFormat: @"%s.\nPlug one in, then choose"
-                        @" Camera again.", WCCaptureCameradProblem ()];
+                        initWithFormat: NSLocalizedString(@"%s.\nPlug one in, then choose"
+                        @" Camera again.", nil), WCCaptureCameradProblem ()];
       return;
     }
   for (i = 0; i < count; i++)
@@ -551,7 +553,7 @@ static const VDGlyph VDSourceGlyphs[] = { VDGlyphScreen, VDGlyphSelection,
   camera = WCCaptureOpen (&cameras[pick], error, sizeof (error));
   if (camera == NULL)
     cameraProblem = [[NSString alloc]
-                      initWithFormat: @"The camera can't be used.\n%s",
+                      initWithFormat: NSLocalizedString(@"The camera can't be used.\n%s", nil),
                       error];
 }
 
@@ -594,18 +596,18 @@ static const VDGlyph VDSourceGlyphs[] = { VDGlyphScreen, VDGlyphSelection,
   else
     [self closeCamera];
   [self openMicrophone];
-  [window setTitle: source == VDSourceSound ? @"New Sound Recording"
-                  : (source == VDSourceCamera ? @"New Camera Recording"
-                     : @"New Screen Recording")];
+  [window setTitle: source == VDSourceSound ? NSLocalizedString(@"New Sound Recording", nil)
+                  : (source == VDSourceCamera ? NSLocalizedString(@"New Camera Recording", nil)
+                     : NSLocalizedString(@"New Screen Recording", nil))];
   [view setNeedsDisplay: YES];
 }
 
 - (NSString *) microphoneName
 {
   if (source == VDSourceScreen || source == VDSourceSelection)
-    return @"Screenshot's microphone";
+    return NSLocalizedString(@"Screenshot's microphone", nil);
   if (input < 0 || input >= inputCount)
-    return inputCount == 0 ? @"No microphone" : @"None";
+    return inputCount == 0 ? NSLocalizedString(@"No microphone", nil) : NSLocalizedString(@"None", nil);
   return [NSString stringWithUTF8String: inputs[input].name];
 }
 
@@ -631,8 +633,8 @@ static const VDGlyph VDSourceGlyphs[] = { VDGlyphScreen, VDGlyphSelection,
   if (source != VDSourceCamera && source != VDSourceSound)
     return;
   [self listInputs];
-  menu = AUTORELEASE ([[NSMenu alloc] initWithTitle: @"Microphone"]);
-  item = [menu addItemWithTitle: @"None" action: @selector(chooseMicrophone:)
+  menu = AUTORELEASE ([[NSMenu alloc] initWithTitle: NSLocalizedString(@"Microphone", nil)]);
+  item = [menu addItemWithTitle: NSLocalizedString(@"None", nil) action: @selector(chooseMicrophone:)
                   keyEquivalent: @""];
   [item setTag: -1];
   [item setTarget: self];
@@ -686,22 +688,22 @@ static const VDGlyph VDSourceGlyphs[] = { VDGlyphScreen, VDGlyphSelection,
     case VDSourceScreen:
     case VDSourceSelection:
       if (VDScreenshotAppPath () == nil)
-        return @"Screen recordings are made by Screenshot,\nwhich isn't"
-          @" installed.";
+        return NSLocalizedString(@"Screen recordings are made by Screenshot,\nwhich isn't"
+          @" installed.", nil);
       return source == VDSourceScreen
-        ? @"Screenshot records the whole screen.\nClick the record button"
-        @" for its toolbar; the recording opens here when it stops."
-        : @"Screenshot records part of the screen.\nClick the record button"
-        @" for its toolbar, then drag over the part to record.";
+        ? NSLocalizedString(@"Screenshot records the whole screen.\nClick the record button"
+        @" for its toolbar; the recording opens here when it stops.", nil)
+        : NSLocalizedString(@"Screenshot records part of the screen.\nClick the record button"
+        @" for its toolbar, then drag over the part to record.", nil);
     case VDSourceCamera:
-      return cameraProblem != nil ? cameraProblem : @"Starting the camera…";
+      return cameraProblem != nil ? cameraProblem : NSLocalizedString(@"Starting the camera…", nil);
     case VDSourceSound:
       if (inputCount == 0)
-        return @"No microphone is connected.";
+        return NSLocalizedString(@"No microphone is connected.", nil);
       if (input < 0)
-        return @"Choose a microphone to record sound.";
+        return NSLocalizedString(@"Choose a microphone to record sound.", nil);
       if (audioIn == NULL)
-        return @"The microphone can't be used.";
+        return NSLocalizedString(@"The microphone can't be used.", nil);
       return [self microphoneName];
     }
   return nil;
@@ -716,7 +718,7 @@ static const VDGlyph VDSourceGlyphs[] = { VDGlyphScreen, VDGlyphSelection,
   if (recorder != NULL)
     VDRecorderFinish (recorder, error, sizeof (error));
   recorder = NULL;
-  NSRunAlertPanel (@"The recording stopped.", @"%@", @"OK", nil, nil, why);
+  NSRunAlertPanel (NSLocalizedString(@"The recording stopped.", nil), @"%@", @"OK", nil, nil, why);
 }
 
 - (void) tick: (NSTimer *)t
@@ -734,7 +736,7 @@ static const VDGlyph VDSourceGlyphs[] = { VDGlyphScreen, VDGlyphSelection,
         {
           [self closeCamera];
           ASSIGN (cameraProblem,
-                  ([NSString stringWithFormat: @"The camera stopped.\n%s",
+                  ([NSString stringWithFormat: NSLocalizedString(@"The camera stopped.\n%s", nil),
                              error]));
           if (recorder != NULL)
             [self toggleRecording: self];
@@ -832,9 +834,10 @@ static const VDGlyph VDSourceGlyphs[] = { VDGlyphScreen, VDGlyphSelection,
   NSString *base, *candidate;
   int i;
 
-  [df setDateFormat: @"yyyy-MM-dd 'at' HH.mm.ss"];
-  base = [NSString stringWithFormat: @"%@ Recording %@",
-                   source == VDSourceSound ? @"Sound" : @"Camera",
+  [df setDateFormat: NSLocalizedString(@"yyyy-MM-dd 'at' HH.mm.ss",
+                                       @"date in a recording's file name")];
+  base = [NSString stringWithFormat: NSLocalizedString(@"%@ Recording %@", nil),
+                   source == VDSourceSound ? NSLocalizedString(@"Sound", nil) : NSLocalizedString(@"Camera", nil),
                    [df stringFromDate: [NSDate date]]];
   candidate = [[[self folder] stringByAppendingPathComponent: base]
                 stringByAppendingPathExtension: @VDRecorderExtension];
@@ -874,7 +877,7 @@ static const VDGlyph VDSourceGlyphs[] = { VDGlyphScreen, VDGlyphSelection,
       if (VDRecorderFinish (recorder, error, sizeof (error)) != 0)
         {
           recorder = NULL;
-          NSRunAlertPanel (@"The recording couldn't be saved.", @"%s", @"OK",
+          NSRunAlertPanel (NSLocalizedString(@"The recording couldn't be saved.", nil), @"%s", @"OK",
                            nil, nil, error);
           [bar setNeedsDisplay: YES];
           return;
@@ -893,7 +896,7 @@ static const VDGlyph VDSourceGlyphs[] = { VDGlyphScreen, VDGlyphSelection,
     {
       if (!VDStartScreenRecording (source == VDSourceSelection, &why))
         {
-          NSRunAlertPanel (@"The screen can't be recorded.", @"%@", @"OK",
+          NSRunAlertPanel (NSLocalizedString(@"The screen can't be recorded.", nil), @"%@", @"OK",
                            nil, nil, why);
           return;
         }
@@ -911,7 +914,7 @@ static const VDGlyph VDSourceGlyphs[] = { VDGlyphScreen, VDGlyphSelection,
   if (recorder == NULL)
     {
       DESTROY (path);
-      NSRunAlertPanel (@"The recording couldn't be started.", @"%s", @"OK",
+      NSRunAlertPanel (NSLocalizedString(@"The recording couldn't be started.", nil), @"%s", @"OK",
                        nil, nil, error);
       return;
     }
@@ -920,8 +923,8 @@ static const VDGlyph VDSourceGlyphs[] = { VDGlyphScreen, VDGlyphSelection,
   started = VDMonotonic ();
   elapsed = 0;
   bytes = VDRecorderBytes (recorder);
-  [window setTitle: source == VDSourceSound ? @"Sound Recording"
-                  : @"Camera Recording"];
+  [window setTitle: source == VDSourceSound ? NSLocalizedString(@"Sound Recording", nil)
+                  : NSLocalizedString(@"Camera Recording", nil)];
   [bar setNeedsDisplay: YES];
 }
 
@@ -958,8 +961,8 @@ static const VDGlyph VDSourceGlyphs[] = { VDGlyphScreen, VDGlyphSelection,
 {
   if ([item action] == @selector(toggleRecording:))
     {
-      [item setTitle: recorder != NULL ? @"Stop Recording"
-                                       : @"Start Recording"];
+      [item setTitle: recorder != NULL ? NSLocalizedString(@"Stop Recording", nil)
+                                       : NSLocalizedString(@"Start Recording", nil)];
       return recorder != NULL || [self canRecord];
     }
   return YES;

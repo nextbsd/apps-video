@@ -93,7 +93,7 @@ VDSubmenu (NSMenu *menu, NSString *title)
     }
   if ([recent count] > 0)
     [recentMenu addItem: [NSMenuItem separatorItem]];
-  item = [recentMenu addItemWithTitle: @"Clear Menu"
+  item = [recentMenu addItemWithTitle: NSLocalizedString(@"Clear Menu", nil)
                                action: @selector(clearRecent:)
                         keyEquivalent: @""];
   [item setTarget: self];
@@ -115,49 +115,49 @@ VDSubmenu (NSMenu *menu, NSString *title)
 
 - (void) makeMenu
 {
-  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle: @"Video"]);
+  NSMenu *menu = AUTORELEASE ([[NSMenu alloc] initWithTitle: NSLocalizedString(@"Video", nil)]);
   NSMenu *file, *edit, *view, *speed, *windows, *help;
   id<NSMenuItem> item;
   unsigned int cmd = NSCommandKeyMask;
   int speeds[] = { 50, 100, 125, 150, 200 };
   unsigned i;
 
-  VDAddItem (menu, @"About Video", @selector(orderFrontStandardInfoPanel:),
+  VDAddItem (menu, NSLocalizedString(@"About Video", nil), @selector(orderFrontStandardInfoPanel:),
              @"", 0);
 
-  file = VDSubmenu (menu, @"File");
-  VDAddItem (file, @"New Screen Recording", @selector(newScreenRecording:),
+  file = VDSubmenu (menu, NSLocalizedString(@"File", nil));
+  VDAddItem (file, NSLocalizedString(@"New Screen Recording", nil), @selector(newScreenRecording:),
              @"n", cmd | NSAlternateKeyMask);
-  VDAddItem (file, @"New Camera Recording", @selector(newCameraRecording:),
+  VDAddItem (file, NSLocalizedString(@"New Camera Recording", nil), @selector(newCameraRecording:),
              @"n", cmd | NSShiftKeyMask);
-  VDAddItem (file, @"New Sound Recording", @selector(newSoundRecording:),
+  VDAddItem (file, NSLocalizedString(@"New Sound Recording", nil), @selector(newSoundRecording:),
              @"n", cmd | NSAlternateKeyMask | NSControlKeyMask);
   [file addItem: [NSMenuItem separatorItem]];
-  VDAddItem (file, @"Open…", @selector(openDocument:), @"o", 0);
-  recentMenu = RETAIN (VDSubmenu (file, @"Open Recent"));
+  VDAddItem (file, NSLocalizedString(@"Open…", nil), @selector(openDocument:), @"o", 0);
+  recentMenu = RETAIN (VDSubmenu (file, NSLocalizedString(@"Open Recent", nil)));
   [self rebuildRecent];
   [file addItem: [NSMenuItem separatorItem]];
-  VDAddItem (file, @"Close", @selector(performClose:), @"w", 0);
-  VDAddItem (file, @"Save…", @selector(saveCopy:), @"s", 0);
-  VDAddItem (file, @"Get Info", @selector(showInfo:), @"i", 0);
+  VDAddItem (file, NSLocalizedString(@"Close", nil), @selector(performClose:), @"w", 0);
+  VDAddItem (file, NSLocalizedString(@"Save…", nil), @selector(saveCopy:), @"s", 0);
+  VDAddItem (file, NSLocalizedString(@"Get Info", nil), @selector(showInfo:), @"i", 0);
   [file addItem: [NSMenuItem separatorItem]];
-  VDAddItem (file, @"Start Recording", @selector(toggleRecording:), @"r", 0);
+  VDAddItem (file, NSLocalizedString(@"Start Recording", nil), @selector(toggleRecording:), @"r", 0);
 
-  edit = VDSubmenu (menu, @"Edit");
-  VDAddItem (edit, @"Cut", @selector(cut:), @"x", 0);
-  VDAddItem (edit, @"Copy", @selector(copy:), @"c", 0);
-  VDAddItem (edit, @"Paste", @selector(paste:), @"v", 0);
-  VDAddItem (edit, @"Select All", @selector(selectAll:), @"a", 0);
+  edit = VDSubmenu (menu, NSLocalizedString(@"Edit", nil));
+  VDAddItem (edit, NSLocalizedString(@"Cut", nil), @selector(cut:), @"x", 0);
+  VDAddItem (edit, NSLocalizedString(@"Copy", nil), @selector(copy:), @"c", 0);
+  VDAddItem (edit, NSLocalizedString(@"Paste", nil), @selector(paste:), @"v", 0);
+  VDAddItem (edit, NSLocalizedString(@"Select All", nil), @selector(selectAll:), @"a", 0);
 
-  view = VDSubmenu (menu, @"View");
-  VDAddItem (view, @"Play", @selector(togglePlay:), @"", 0);
-  VDAddItem (view, @"Skip Forward", @selector(skipForward:), @"", 0);
-  VDAddItem (view, @"Skip Back", @selector(skipBackward:), @"", 0);
+  view = VDSubmenu (menu, NSLocalizedString(@"View", nil));
+  VDAddItem (view, NSLocalizedString(@"Play", nil), @selector(togglePlay:), @"", 0);
+  VDAddItem (view, NSLocalizedString(@"Skip Forward", nil), @selector(skipForward:), @"", 0);
+  VDAddItem (view, NSLocalizedString(@"Skip Back", nil), @selector(skipBackward:), @"", 0);
   [view addItem: [NSMenuItem separatorItem]];
-  VDAddItem (view, @"Volume Up", @selector(volumeUp:), @"", 0);
-  VDAddItem (view, @"Volume Down", @selector(volumeDown:), @"", 0);
-  VDAddItem (view, @"Mute", @selector(toggleMute:), @"", 0);
-  speed = VDSubmenu (view, @"Speed");
+  VDAddItem (view, NSLocalizedString(@"Volume Up", nil), @selector(volumeUp:), @"", 0);
+  VDAddItem (view, NSLocalizedString(@"Volume Down", nil), @selector(volumeDown:), @"", 0);
+  VDAddItem (view, NSLocalizedString(@"Mute", nil), @selector(toggleMute:), @"", 0);
+  speed = VDSubmenu (view, NSLocalizedString(@"Speed", nil));
   for (i = 0; i < sizeof (speeds) / sizeof (speeds[0]); i++)
     {
       item = VDAddItem (speed, speeds[i] % 100 == 0
@@ -169,19 +169,19 @@ VDSubmenu (NSMenu *menu, NSString *title)
       [item setTag: speeds[i]];
     }
   [view addItem: [NSMenuItem separatorItem]];
-  VDAddItem (view, @"Enter Full Screen", @selector(toggleFullScreen:),
+  VDAddItem (view, NSLocalizedString(@"Enter Full Screen", nil), @selector(toggleFullScreen:),
              @"f", 0);
 
-  windows = VDSubmenu (menu, @"Window");
-  VDAddItem (windows, @"Minimize", @selector(performMiniaturize:), @"m", 0);
-  VDAddItem (windows, @"Close", @selector(performClose:), @"", 0);
+  windows = VDSubmenu (menu, NSLocalizedString(@"Window", nil));
+  VDAddItem (windows, NSLocalizedString(@"Minimize", nil), @selector(performMiniaturize:), @"m", 0);
+  VDAddItem (windows, NSLocalizedString(@"Close", nil), @selector(performClose:), @"", 0);
   [NSApp setWindowsMenu: windows];
 
-  help = VDSubmenu (menu, @"Help");
-  VDAddItem (help, @"Video Help", @selector(showHelp:), @"?", 0);
+  help = VDSubmenu (menu, NSLocalizedString(@"Help", nil));
+  VDAddItem (help, NSLocalizedString(@"Video Help", nil), @selector(showHelp:), @"?", 0);
 
-  VDAddItem (menu, @"Hide", @selector(hide:), @"h", 0);
-  VDAddItem (menu, @"Quit", @selector(terminate:), @"q", 0);
+  VDAddItem (menu, NSLocalizedString(@"Hide", nil), @selector(hide:), @"h", 0);
+  VDAddItem (menu, NSLocalizedString(@"Quit", nil), @selector(terminate:), @"q", 0);
   [NSApp setMainMenu: menu];
 }
 
@@ -225,7 +225,7 @@ VDSubmenu (NSMenu *menu, NSString *title)
 
   [self endOffer];
   [panel setAllowsMultipleSelection: YES];
-  [panel setTitle: @"Open"];
+  [panel setTitle: NSLocalizedString(@"Open", nil)];
   if ([panel runModalForDirectory: nil file: nil
                             types: VDOpenableTypes ()] != NSOKButton)
     return;
@@ -431,7 +431,7 @@ VDSubmenu (NSMenu *menu, NSString *title)
     return;
   panel = [NSOpenPanel openPanel];
   [panel setAllowsMultipleSelection: YES];
-  [panel setTitle: @"Open"];
+  [panel setTitle: NSLocalizedString(@"Open", nil)];
   [panel setAllowedFileTypes: VDOpenableTypes ()];
   [panel setDirectory: dir != nil ? dir : NSHomeDirectory ()];
   [panel center];

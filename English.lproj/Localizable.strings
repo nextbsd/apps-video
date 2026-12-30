@@ -1,0 +1,285 @@
+/* VDController.m:96 */
+"Clear Menu" = "Clear Menu";
+
+/* VDController.m:118 */
+"Video" = "Video";
+
+/* VDController.m:125 */
+"About Video" = "About Video";
+
+/* VDController.m:128 */
+"File" = "File";
+
+/* VDController.m:129, VDRecording.m:601 */
+"New Screen Recording" = "New Screen Recording";
+
+/* VDController.m:131, VDRecording.m:600 */
+"New Camera Recording" = "New Camera Recording";
+
+/* VDController.m:133, VDRecording.m:599 */
+"New Sound Recording" = "New Sound Recording";
+
+/* VDController.m:136 */
+"Open…" = "Open…";
+
+/* VDController.m:137 */
+"Open Recent" = "Open Recent";
+
+/* VDController.m:140, VDController.m:177 */
+"Close" = "Close";
+
+/* VDController.m:141 */
+"Save…" = "Save…";
+
+/* VDController.m:142 */
+"Get Info" = "Get Info";
+
+/* VDController.m:144, VDRecording.m:964 */
+"Start Recording" = "Start Recording";
+
+/* VDController.m:146 */
+"Edit" = "Edit";
+
+/* VDController.m:147 */
+"Cut" = "Cut";
+
+/* VDController.m:148 */
+"Copy" = "Copy";
+
+/* VDController.m:149 */
+"Paste" = "Paste";
+
+/* VDController.m:150 */
+"Select All" = "Select All";
+
+/* VDController.m:152 */
+"View" = "View";
+
+/* VDController.m:153, VDPlayer.m:1244 */
+"Play" = "Play";
+
+/* VDController.m:154 */
+"Skip Forward" = "Skip Forward";
+
+/* VDController.m:155 */
+"Skip Back" = "Skip Back";
+
+/* VDController.m:157 */
+"Volume Up" = "Volume Up";
+
+/* VDController.m:158 */
+"Volume Down" = "Volume Down";
+
+/* VDController.m:159 */
+"Mute" = "Mute";
+
+/* VDController.m:160 */
+"Speed" = "Speed";
+
+/* VDController.m:172, VDPlayer.m:1248 */
+"Enter Full Screen" = "Enter Full Screen";
+
+/* VDController.m:175 */
+"Window" = "Window";
+
+/* VDController.m:176 */
+"Minimize" = "Minimize";
+
+/* VDController.m:180 */
+"Help" = "Help";
+
+/* VDController.m:181 */
+"Video Help" = "Video Help";
+
+/* VDController.m:183 */
+"Hide" = "Hide";
+
+/* VDController.m:184 */
+"Quit" = "Quit";
+
+/* VDController.m:228, VDController.m:434 */
+"Open" = "Open";
+
+/* VDPlayer.m:630 */
+"“%@” can't be opened." = "“%@” can't be opened.";
+
+/* VDPlayer.m:1120 */
+"%@ movie" = "%@ movie";
+
+/* VDPlayer.m:1122 */
+"%@ sound" = "%@ sound";
+
+/* VDPlayer.m:1124 */
+"Kind:" = "Kind:";
+
+/* VDPlayer.m:1125 */
+"Size:" = "Size:";
+
+/* VDPlayer.m:1126 */
+"%@ (%llu bytes)" = "%@ (%llu bytes)";
+
+/* VDPlayer.m:1130 */
+"Length:" = "Length:";
+
+/* VDPlayer.m:1133 */
+"Unknown" = "Unknown";
+
+/* VDPlayer.m:1136 */
+"Dimensions:" = "Dimensions:";
+
+/* VDPlayer.m:1140 */
+"Frame rate:" = "Frame rate:";
+
+/* VDPlayer.m:1142 */
+"%.4g frames a second" = "%.4g frames a second";
+
+/* VDPlayer.m:1144 */
+"Video:" = "Video:";
+
+/* VDPlayer.m:1149 */
+"Sound:" = "Sound:";
+
+/* VDPlayer.m:1150 */
+"%s, %s, %.1f kHz" = "%s, %s, %.1f kHz";
+
+/* VDPlayer.m:1161 */
+"Data rate:" = "Data rate:";
+
+/* VDPlayer.m:1162 */
+"%.0f kbit/s" = "%.0f kbit/s";
+
+/* VDPlayer.m:1164 */
+"Format:" = "Format:";
+
+/* VDPlayer.m:1167 */
+"Where:" = "Where:";
+
+/* VDPlayer.m:1180 */
+"Info" = "Info";
+
+/* VDPlayer.m:1221 */
+"Save" = "Save";
+
+/* VDPlayer.m:1233 */
+"The movie couldn't be saved." = "The movie couldn't be saved.";
+
+/* VDPlayer.m:1234 */
+"It couldn't be copied to %@." = "It couldn't be copied to %@.";
+
+/* VDPlayer.m:1244 */
+"Pause" = "Pause";
+
+/* VDPlayer.m:1247 */
+"Exit Full Screen" = "Exit Full Screen";
+
+/* VDRecording.m:93 */
+"Screen" = "Screen";
+
+/* VDRecording.m:93 */
+"Selection" = "Selection";
+
+/* VDRecording.m:94, VDRecording.m:839 */
+"Camera" = "Camera";
+
+/* VDRecording.m:94 */
+"Sound only" = "Sound only";
+
+/* VDRecording.m:459 */
+"New Recording" = "New Recording";
+
+/* VDRecording.m:546 */
+"%s.\nPlug one in, then choose Camera again." = "%s.\nPlug one in, then choose Camera again.";
+
+/* VDRecording.m:556 */
+"The camera can't be used.\n%s" = "The camera can't be used.\n%s";
+
+/* VDRecording.m:608 */
+"Screenshot's microphone" = "Screenshot's microphone";
+
+/* VDRecording.m:610 */
+"No microphone" = "No microphone";
+
+/* VDRecording.m:610, VDRecording.m:637 */
+"None" = "None";
+
+/* VDRecording.m:636 */
+"Microphone" = "Microphone";
+
+/* VDRecording.m:691 */
+"Screen recordings are made by Screenshot,\nwhich isn't installed." = "Screen recordings are made by Screenshot,\nwhich isn't installed.";
+
+/* VDRecording.m:694 */
+"Screenshot records the whole screen.\nClick the record button for its toolbar; the recording opens here when it stops." = "Screenshot records the whole screen.\nClick the record button for its toolbar; the recording opens here when it stops.";
+
+/* VDRecording.m:696 */
+"Screenshot records part of the screen.\nClick the record button for its toolbar, then drag over the part to record." = "Screenshot records part of the screen.\nClick the record button for its toolbar, then drag over the part to record.";
+
+/* VDRecording.m:699 */
+"Starting the camera…" = "Starting the camera…";
+
+/* VDRecording.m:702 */
+"No microphone is connected." = "No microphone is connected.";
+
+/* VDRecording.m:704 */
+"Choose a microphone to record sound." = "Choose a microphone to record sound.";
+
+/* VDRecording.m:706 */
+"The microphone can't be used." = "The microphone can't be used.";
+
+/* VDRecording.m:721 */
+"The recording stopped." = "The recording stopped.";
+
+/* VDRecording.m:739 */
+"The camera stopped.\n%s" = "The camera stopped.\n%s";
+
+/* VDRecording.m:838 */
+"%@ Recording %@" = "%@ Recording %@";
+
+/* VDRecording.m:839 */
+"Sound" = "Sound";
+
+/* VDRecording.m:879 */
+"The recording couldn't be saved." = "The recording couldn't be saved.";
+
+/* VDRecording.m:898 */
+"The screen can't be recorded." = "The screen can't be recorded.";
+
+/* VDRecording.m:916 */
+"The recording couldn't be started." = "The recording couldn't be started.";
+
+/* VDRecording.m:925 */
+"Sound Recording" = "Sound Recording";
+
+/* VDRecording.m:926 */
+"Camera Recording" = "Camera Recording";
+
+/* VDRecording.m:963 */
+"Stop Recording" = "Stop Recording";
+
+/* VDScreenRecording.m:34 */
+"Screen recordings are made by Screenshot, which isn't installed." = "Screen recordings are made by Screenshot, which isn't installed.";
+
+/* VDScreenRecording.m:41 */
+"%@ has no program in it." = "%@ has no program in it.";
+
+/* VDScreenRecording.m:52 */
+"Screenshot couldn't be started: %@" = "Screenshot couldn't be started: %@";
+
+/* VDStyle.m:270 */
+"Zero KB" = "Zero KB";
+
+/* VDStyle.m:272 */
+"%lld KB" = "%lld KB";
+
+/* VDStyle.m:274 */
+"%.1f MB" = "%.1f MB";
+
+/* VDStyle.m:275 */
+"%.2f GB" = "%.2f GB";
+
+/* VDMedia.c reasons, shown by VDPlayer.m */
+"It isn't a kind of video Video can open" = "It isn't a kind of video Video can open";
+
+"It has no video or sound" = "It has no video or sound";
+
+"yyyy-MM-dd 'at' HH.mm.ss" = "yyyy-MM-dd 'at' HH.mm.ss";
